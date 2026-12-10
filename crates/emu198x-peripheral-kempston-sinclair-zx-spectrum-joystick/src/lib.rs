@@ -46,8 +46,8 @@
 //!    peripheral keeps the "what add-ons can plug into this machine"
 //!    question answerable through one shape.
 //!
-//! See `knowledge/decisions/spectrum-joystick-architecture.md` for the
-//! reasoning trail.
+//! See <https://github.com/emu198x/emu198x/blob/main/decisions/spectrum-joystick-architecture.md>
+//! for the reasoning trail.
 
 use emu198x_bus_sinclair_zx_spectrum::Peripheral;
 
@@ -84,8 +84,8 @@ impl KempstonButton {
     /// `0` right, `1` left, `2` down, `3` up, `4` fire. Returns
     /// `None` for any other value. The runtime input layer uses this
     /// to translate host joystick events without taking a
-    /// `KempstonButton` dependency through the [`SpectrumMachine`]
-    /// trait boundary.
+    /// `KempstonButton` dependency through the `SpectrumMachine`
+    /// trait boundary in the Spectrum runtime crate.
     #[must_use]
     pub const fn from_index(index: u8) -> Option<Self> {
         match index {
